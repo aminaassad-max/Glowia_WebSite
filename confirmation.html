@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmation</title>
+<link rel="stylesheet" href="css/confirmation.css">
+</head>
+<body>
+
+<header class="cart-header">
+  <nav class="container">
+    <ul>
+      <li>1. Cart</li>
+      <li>2. Payment</li>
+      <li class="active">3. Confirmation</li>
+    </ul>
+  </nav>
+</header>
+
+<h1 class="page-title">Order Confirmation</h1>
+
+<div class="confirmation-container container">
+
+  <div class="confirmation-left">
+    <h3>Customer Information</h3>
+    <p id="user-info"></p>
+
+    <h3>Delivery Information</h3>
+    <p id="delivery-info"></p>
+
+    <h3>Order Details</h3>
+    <div id="order-products"></div>
+
+    <p><strong>Total:</strong> <span id="total-price"></span></p>
+    <p><strong>Estimated Delivery Date:</strong> <span id="delivery-date"></span></p>
+
+    <button id="cancelBtn" class="btn-cancel">Cancel Order</button>
+  </div>
+
+</div>
+
+<script>
+// LOAD ORDER FROM LOCALSTORAGE
+const order = JSON.parse(localStorage.getItem("order"));
+
+// CHECK IF ORDER EXISTS
+if(!order){
+    alert("No order found! Redirecting to cart.");
+    window.location.href = "cart.html";
+}
+
+// DISPLAY USER INFO
+document.getElementById("user-info").textContent = `${order.user.name} - ${order.user.email}`;
+document.getElementById("delivery-info").textContent = `${order.address}, Phone: ${order.phone}`;
+
+// DISPLAY PRODUCTS
+let productsHTML = "";
+order.cart.forEach(p => {
+    productsHTML += `<div class="summary-item">
+        <span>${p.name} (x${p.qty})</span>
+        <span>${p.price * p.qty} DH</span>
+    </div>`;
+});
+document.getElementById("order-products").innerHTML = productsHTML;
+document.getElementById("total-price").textContent = order.total + " DH";
+
+// CALCULATE ESTIMATED DELIVERY DATE (7 days from now)
+const today = new Date();
+today.setDate(today.getDate() + 7);
+const options = { year: 'numeric', month: 'long', day: 'numeric' };
+document.getElementById("delivery-date").textContent = today.toLocaleDateString('fr-FR', options);
+
+// CANCEL ORDER BUTTON
+document.getElementById("cancelBtn").addEventListener("click", () => {
+    if(confirm("Do you really want to cancel the order?")){
+        localStorage.removeItem("order");
+        localStorage.removeItem("cart"); // optional: clear cart
+        alert("Your order has been cancelled.");
+        window.location.href = "cart.html";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart</title>
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="cart-header">
+    <nav class="container">
+      <ul>
+        <li class="active">1. Cart</li>
+        <li>2. Payment</li>
+        <li>3. Confirmation</li>
+      </ul>
+    </nav>
+  </header>
+
+  <h1 class="page-title">Cart</h1>
+
+  <div class="cart-container container">
+
+    <div class="cart-left" id="cart-items">
+      <!-- products appear here -->
+    </div>
+
+    <aside class="cart-summary">
+      <h3>Summary</h3>
+
+      <div class="summary-line">
+        <span id="subtotal-text">Sous-total (0 article)</span>
+        <span id="subtotal-price">0,00 dhs</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Delivery</span>
+        <span>29 dhs</span>
+      </div>
+
+      <hr>
+
+      <div class="summary-total">
+        <strong>Total</strong>
+        <strong id="total-price">0,00 dhs</strong>
+      </div>
+
+      <a href="connect.html" class="btn">Connect Us</a>
+      
+    </aside>
+
+  </div>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

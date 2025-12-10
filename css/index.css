@@ -1,0 +1,661 @@
+body { 
+    background: linear-gradient(135deg, #f3c3b6, #e3b38f); 
+    padding-top: 100px;
+}
+.container-fluid{
+   height: 75px;
+}
+/* ===== NAVBAR GLOWIA ===== */
+
+/* Style général de la navbar */
+.navbar {
+    background-color: #ffffff !important; /* blanc propre */
+    padding: 10px 35px; /* espace interne */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); /* petite ombre élégante */
+}
+
+/* Organisation interne */
+.navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo à gauche / hamburger à droite */
+}
+
+/* Logo */
+.navbar-brand img {
+    margin: -20px;
+    width: 140px;
+    height: auto;
+}
+
+/* Bouton hamburger */
+.navbar-toggler {
+    border: 2px solid #d8b6c5; /* rose doux */
+    border-radius: 10px;
+    padding: 6px 8px;
+    transition: 0.3s ease;
+}
+
+/* Effet hover sur le bouton */
+.navbar-toggler:hover {
+    background-color: #f7e6ee;
+}
+
+/* Icône du hamburger */
+.navbar-toggler-icon {
+    filter: invert(35%); /* icône gris foncé */
+    width: 28px;
+    height: 28px;
+}
+
+/* Menu collapsé mobile */
+.collapse.navbar-collapse {
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+
+.background {
+    width: 60vh;              /* taille du cercle */
+    max-height: 60vh;
+    background: linear-gradient(135deg, #f3c3b6, #e3b38f); 
+    border-radius: 50%;        /* rend le bloc circulaire */
+    display: flex;
+    justify-content: center;   /* centre l'image horizontalement */
+    align-items: center;       /* centre verticalement */
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.4);
+    position: relative;
+    right: 150px;
+}
+.background .img-fluid {
+    margin-top: 10px;
+    height: auto;
+}
+.main_box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    height: 80vh;
+    margin:40px ;
+    background-color: white;
+    padding: 20px;
+    border: 2px;
+    border-radius: 20px ;
+    box-shadow: 0px 015px 15px rgba(0, 0, 0, 0.2);
+}
+.text {
+    max-width: 100%;
+  
+}
+.text h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: #edb3b3;
+}
+
+.text h5 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: #eba3a3;
+}
+.text h6{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    font-size: 20px;
+    color: rgb(146, 115, 24);
+
+}
+
+.img-box {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    border: 3px solid white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.images {
+    position: absolute;
+    right: 50px;
+    top: 60%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 2;
+}
+
+.acheterBTN {
+    margin-left: 200px;
+    background-color: #e3b38f;
+    color: black;
+    border: none;
+    padding: 20px;
+    font-size: 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+.acheterBTN:hover {
+    color: white;
+    background-color: #c91d7e;
+}
+
+.d-flex button{
+    color:black;
+    background-color: #eba3a3;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.d-flex button:hover{
+    color: white;
+    background-color: #c91d7e;
+}
+.d-flex input{
+    border-radius: 20px;
+    border: 1px solid black;
+}
+#about-us {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    height: 75vh;           /* même hauteur que main_box */
+    margin: 40px;           /* même marge */
+    background-color: white; /* couleur de fond */
+    padding: 20px;           /* padding identique */
+    border-radius: 20px;     /* coins arrondis */
+    box-shadow: 0px 15px 15px rgba(0, 0, 0, 0.2); /* ombre */
+}
+
+#about-us h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    color: #080708;
+    font-weight: 700;
+    text-align: left;
+}
+
+#about-us p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: justify;
+}
+.img-fluid{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 100;
+    margin: auto;
+    width: 1000px;
+    max-height: 600px;
+    margin-bottom:20px;
+    
+}
+.text_top{
+    margin-left: 100px;
+    font-size: 2.8rem;
+}
+.col h5{
+    font-size: 16px;
+    color: gray;
+}
+.card_body p {
+    font-size: 20px;
+}
+#popular {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#popular::-webkit-scrollbar {
+  height: 8px;
+}
+
+#popular::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#popular::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+.text2 {
+    margin-top: 40px;
+    margin-left: 100px;
+    font-size: 30px;
+    font-style:oblique;
+    background-color:antiquewhite;
+    padding: 12px;
+    border-radius: 20px;
+    width: 400px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+
+}
+.card {
+    border-radius: 20px;
+}
+.text-end h1 {
+  direction: rtl;
+}
+.my-5 {
+    background: linear-gradient(rgb(23, 13, 65),rgb(80, 122, 206));
+    padding: 20px;
+    border: 2px;
+    border-radius: 20px ;
+    box-shadow: 0px 015px 15px rgba(0, 0, 0, 0.2);
+}
+.align-items-end h1 {
+    font-style: oblique;
+    color: aliceblue;
+}
+.align-items-end h4{
+    
+    color: rgb(175, 183, 190);
+}
+.align-items-end .btnn{
+    background-color: #b7a5df;
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 600;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    margin-left: 20%;
+}
+.align-items-end .btnn:hover{
+    color: white;
+    background-color: #39077a;
+
+}
+.container {
+    background-color: transparent;
+    margin-top: 20px;
+}
+#parfum {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#parfum::-webkit-scrollbar {
+  height: 8px;
+}
+
+#parfum::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#parfum::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+#skin-care {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#skin-care::-webkit-scrollbar {
+  height: 8px;
+}
+
+#skin-care::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#skin-care::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+#makeup {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#makeup::-webkit-scrollbar {
+  height: 8px;
+}
+
+#makeup::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#makeup::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+#Men {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#Men::-webkit-scrollbar {
+  height: 8px;
+}
+
+#Men::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#Men::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+#bath {
+    
+  display: flex;          /* Déjà flex dans Bootstrap */
+  flex-wrap: nowrap;      /* Empêche le retour à la ligne */
+  overflow-x: auto;       /* Active le scroll horizontal */
+  gap: 1rem;              /* Optionnel, espace entre les cartes */
+  padding-bottom: 10px;   /* Pour que la scrollbar ne chevauche pas le contenu */
+}
+
+/* Optionnel : styliser la scrollbar */
+#bath::-webkit-scrollbar {
+  height: 8px;
+}
+
+#bath::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+#bath::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+#testimonials img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+#testimonials .shadow {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#testimonials .shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+#testimonials{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 60px;
+     padding: 20px;
+    border: 2px;
+    border-radius: 20px ;
+    box-shadow: 0px 015px 15px rgba(0, 0, 0, 0.2);
+
+}
+html {
+  scroll-behavior: smooth;
+}
+#home{
+     scroll-margin-top: 100px;
+}
+#about-us{
+     scroll-margin-top: 100px;
+}
+#parfum{
+    scroll-margin-top: 100px;
+}
+#skin-care{
+    scroll-margin-top: 100px;
+}
+#makeup{
+    scroll-margin-top: 100px;
+}
+#Men{
+    scroll-margin-top: 100px;
+}
+#makeup{
+    scroll-margin-top: 100px;
+}
+#bath{
+    scroll-margin-top: 100px;
+}
+#testimonials {
+  scroll-margin-top: 100px;
+}
+
+.my-submit-btn{
+    background-color: #e3b38f;
+    color: black;
+    border: none;
+    padding: 0px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    padding: 15px;
+}
+.my-submit-btn:hover {
+    color: white;
+    background-color: #c91d7e;
+}
+.card:hover{
+  transform : scale(1.05);
+}
+.footer {
+  background-color: white; /* rose clair */
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.footer-box {
+  flex: 1;           /* chaque box prend la même largeur */
+  min-width: 220px;  /* largeur minimale pour mobile */
+}
+
+.footer-box h3 {
+  color: #c2185b;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-box p,
+.footer-box a {
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.footer-box a:hover {
+  color: #c2185b;
+}
+
+/* LOGO */
+.footer-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+/* ICÔNES RÉSEAUX SOCIAUX */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #c2185b;
+  font-size: 18px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.social-icons a:hover {
+  background-color: #c2185b;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 30px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 15px;
+}
+/* ------------------------ */
+/*    VERSION MOBILE        */
+/* ------------------------ */
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 50px;
+    }
+
+    .main_box {
+        flex-direction: column;
+        height: auto;
+        margin: 20px;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .background {
+        right: 0;
+        width: 40vh;
+        max-height: 40vh;
+        margin: 0 auto;
+    }
+
+    .images {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .img-box {
+        width: 100px;
+        height: 100px;
+    }
+
+    #about-us {
+        flex-direction: column;
+        height: auto;
+        margin: 20px;
+        text-align: center;
+    }
+
+    #about-us img {
+        width: 100%;
+        max-width: 300px;
+        margin: 20px auto;
+    }
+
+    #about-us h2 {
+        font-size: 1.8rem;
+    }
+
+    #about-us p {
+        text-align: center;
+    }
+
+    .my-submit-btn {
+        margin: 20px auto;
+    }
+      .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-box {
+    text-align: center;
+  }
+  .social-icons {
+    justify-content: center;
+  }
+    
+}
+
+
+
+
+

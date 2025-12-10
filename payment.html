@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment</title>
+  <link rel="stylesheet" href="css/payment.css">
+</head>
+<body>
+
+<header class="cart-header">
+  <nav class="container">
+    <ul>
+      <li>1. Cart</li>
+      <li class="active">2. Payment</li>
+      <li>3. Confirmation</li>
+    </ul>
+  </nav>
+</header>
+
+<h1 class="page-title">Payment</h1>
+
+<div class="payment-container container">
+
+  <!-- LEFT SIDE: USER + ADDRESS + PAYMENT OPTIONS -->
+  <div class="payment-left">
+
+    <h3>Your Information</h3>
+    <p id="user-info"></p>
+
+    <h3>Delivery Information</h3>
+    <input type="text" id="address" placeholder="Address" class="input">
+    <input type="text" id="phone" placeholder="Phone Number" class="input">
+
+    <h3>Payment Method</h3>
+
+    <label class="radio">
+      <input type="radio" name="pay" value="delivery" checked>
+      Pay on Delivery
+    </label>
+
+    <label class="radio">
+      <input type="radio" name="pay" value="card">
+      Pay by Credit Card
+    </label>
+
+    <!-- Hidden card form -->
+    <div id="card-form" style="display:none;">
+    <input type="text" id="card-number" class="input" placeholder="Card Number (16 digits)" maxlength="16">
+    <input type="text" id="card-cvc" class="input" placeholder="CVC (3 digits)" maxlength="3">
+    <p>Expiration date : </p><br/>
+    <select id="card-month" class="input">
+    <option value="">Month</option>
+    <option value="01">01</option>
+    <option value="02">02</option>
+    <option value="03">03</option>
+    <option value="04">04</option>
+    <option value="05">05</option>
+    <option value="06">06</option>
+    <option value="07">07</option>
+    <option value="08">08</option>
+    <option value="09">09</option>
+    <option value="10">10</option>
+    <option value="11">11</option>
+    <option value="12">12</option>
+</select>
+
+<select id="card-year" class="input">
+    <option value="">Year</option>
+    <option value="2025">2025</option>
+    <option value="2026">2026</option>
+    <option value="2027">2027</option>
+    <option value="2028">2028</option>
+    <option value="2029">2029</option>
+    <option value="2030">2030</option>
+</select>
+
+    </div>
+    <button id="confirmBtn" class="btn-confirm">Confirm</button>
+
+  </div>
+
+  <!-- RIGHT SIDE : ORDER SUMMARY -->
+  <aside class="payment-summary">
+    <h3>Order Summary</h3>
+
+    <div id="summary-products"></div>
+
+    <hr>
+
+    <p><strong>Delivery : </strong> 29 DH</p>
+    <p><strong>To pay : </strong> <span id="total-price"></span></p>
+  </aside>
+
+</div>
+
+<script>
+// LOAD USER
+const user = JSON.parse(localStorage.getItem("user"));
+document.getElementById("user-info").textContent = 
+  `${user.name} - ${user.email}`;
+
+// LOAD CART
+const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+// DISPLAY PRODUCTS
+let total = 29; // delivery
+let productsHTML = "";
+
+cart.forEach(p => {
+  const itemTotal = p.price * p.qty;
+  total += itemTotal;
+
+  productsHTML += `
+    <div class="summary-item">
+      <span>${p.name} (x${p.qty})</span>
+      <span>${itemTotal} DH</span>
+    </div>
+  `;
+});
+
+document.getElementById("summary-products").innerHTML = productsHTML;
+document.getElementById("total-price").textContent = total + " DH";
+document.querySelectorAll("input[name='pay']").forEach(radio => {
+  radio.addEventListener("change", () => {
+    document.getElementById("card-form").style.display =
+      radio.value === "card" ? "block" : "none";
+  });
+});
+document.getElementById("confirmBtn").addEventListener("click", () => {
+  const address = document.getElementById("address").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  if(address === ""){
+    alert("Address cannot be empty.");
+    return;
+  }
+  if(!/^\d{10}$/.test(phone)){
+    alert("Phone number must be exactly 10 digits.");
+    return;
+  }
+  const payMethod = document.querySelector("input[name='pay']:checked").value;
+  if(payMethod === "card"){
+    const num = document.getElementById("card-number").value.trim();
+    const month = document.getElementById("card-month").value;
+    const year = document.getElementById("card-year").value;
+    const cvc = document.getElementById("card-cvc").value.trim();
+    if(!/^\d{16}$/.test(num)){
+      alert("Card number must be exactly 16 digits.");
+      return;
+    }
+    if(month === "" || year === ""){
+      alert("Please select expiration month and year.");
+      return;
+    }
+    if(!/^\d{3}$/.test(cvc)){
+      alert("CVC must be exactly 3 digits.");
+      return;
+    }
+  }
+  // SAVE ORDER
+  localStorage.setItem("order", JSON.stringify({
+    user,
+    cart,
+    address,
+    phone,
+    total,
+    payMethod
+  }));
+
+    alert("Paiement validé !");
+    window.location.href = "confirmation.html";
+});
+
+</script>
+
+</body>
+</html>

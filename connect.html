@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Connect Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/connect.css">
+</head>
+<body>
+    <div class="container ">
+        <h3 class="text-center mb-4" id="form-title">Login</h3>
+
+        <!-- Formulaire Login / Register -->
+        <form id="connectForm">
+            <div id="nameDiv" class="mb-3" style="display:none;">
+                <input type="text" class="form-control" id="name" placeholder="Your Name">
+            </div>
+            <div class="mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Email" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" id="submitBtn" onclick="goToCheckout()">Login</button>
+        </form>
+
+        <p class="text-center mt-3">
+            <span id="toggleText">Don't have an account?</span>
+            <span class="toggle-btn" id="toggleForm">Register</span>
+        </p>
+    </div>
+
+<script>
+    const form = document.getElementById("connectForm");
+    const toggleForm = document.getElementById("toggleForm");
+    const nameDiv = document.getElementById("nameDiv");
+    const formTitle = document.getElementById("form-title");
+    const submitBtn = document.getElementById("submitBtn");
+    let isRegister = false;
+
+    // Basculer entre Login et Register
+    toggleForm.addEventListener("click", () => {
+        isRegister = !isRegister;
+        if(isRegister){
+            nameDiv.style.display = "block";
+            formTitle.textContent = "Register";
+            submitBtn.textContent = "Register";
+            toggleForm.textContent = "Login";
+            document.getElementById("toggleText").textContent = "Already have an account?";
+        } else {
+            nameDiv.style.display = "none";
+            formTitle.textContent = "Login";
+            submitBtn.textContent = "Login";
+            toggleForm.textContent = "Register";
+            document.getElementById("toggleText").textContent = "Don't have an account?";
+        }
+    });
+
+    // Soumission du formulaire
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if(isRegister){
+            const name = document.getElementById("name").value;
+            if(!name){ alert("Please enter your name."); return; }
+
+            // Enregistrer dans localStorage
+            localStorage.setItem("user", JSON.stringify({name, email, password}));
+            alert("Account created successfully!");
+             
+        } else {
+            // Vérifier les infos avec localStorage
+            const storedUser = JSON.parse(localStorage.getItem("user"));
+            if(storedUser && storedUser.email === email && storedUser.password === password){
+                alert("Login successful!");
+                window.location.href = "payment.html"; 
+            } else {
+                alert("Incorrect email or password.");
+            }
+        }
+    });
+</script>
+</body>
+</html>
